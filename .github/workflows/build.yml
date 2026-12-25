@@ -1,0 +1,13 @@
+name: build
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - env:
+          NOTE: ${{ secrets.NOTE_VALUE }}
+        run: |
+          echo "JOB-MAIN actor=${{ github.actor }} ref=${{ github.ref_name }} notelen=${#NOTE}"
