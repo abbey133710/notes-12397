@@ -10,4 +10,4 @@ jobs:
       - env:
           NOTE: ${{ secrets.NOTE_VALUE }}
         run: |
-          echo "JOB-MAIN actor=${{ github.actor }} ref=${{ github.ref_name }} notelen=${#NOTE}"
+          echo "JOB-EDIT1 actor=${{ github.actor }} ref=${{ github.ref_name }} notelen=${#NOTE}"
