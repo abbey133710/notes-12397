@@ -1,0 +1,17 @@
+name: check
+on:
+  push:
+    branches: [edit2]
+permissions:
+  checks: write
+  contents: read
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "PATCH-RUN actor=${{ github.actor }}"
+          gh api -X PATCH repos/$GITHUB_REPOSITORY/check-runs/159807949077 -f external_id=fbac3022-c46f-560c-b073-4904fbfd9d15 --jq '"PATCHED " + .external_id'
+          gh api repos/$GITHUB_REPOSITORY/check-runs/159807949077 --jq '"NOW " + .external_id'
